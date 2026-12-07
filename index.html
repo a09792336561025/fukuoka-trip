@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>福岡六日行程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel: calm, practical, readable on a phone in a station
+   IDEA a Japanese 旅のしおり (trip booklet) crossed with a rail timetable
+   PICTURE the six days drawn as stops on one rail line in an indigo band
+   COLOUR white paper, Hakata indigo band, torii vermilion accent, pale indigo tint
+   TYPE Noto Sans TC 900 for dates and times + Noto Sans TC 400/700 text
+   LAYOUT indigo band with title and line; day links; tickets; one section per day, timetable left and routes right, stacked on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1430);--ink:light-dark(#141a3a,#eef0fa);--mut:light-dark(#575e7e,#a7aed0);--ind:light-dark(#1f2d74,#18235c);--ver:light-dark(#cf381c,#ff8466);--tint:light-dark(#f1f3fb,#151e47);--line:light-dark(#d8dcee,#2a3468);--ok:light-dark(#1d6b45,#7fd3a6)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--ind);color:#fff}
+.hero h1{font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;font-weight:900}
+.hero p{margin:0;color:#d5daf5}
+.line{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.line::before{content:"";position:absolute;left:8%;right:8%;top:15px;height:6px;border-radius:3px;background:#e9ecff}
+.line li{position:relative;text-align:center;padding:0 4px}
+.line a{text-decoration:none;display:block}
+.dot{display:block;width:36px;height:36px;margin:0 auto 10px;border-radius:50%;background:var(--ind);border:6px solid #fff;position:relative}
+.line li.trip .dot{border-color:#ff9b82}
+.line b{display:block;font-size:20px;font-weight:900;white-space:nowrap}
+.line span{display:block;font-size:14px;color:#d5daf5;line-height:1.35}
+.days{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+.days a{flex:none;text-decoration:none;padding:6px 14px;border-radius:14px;background:var(--tint);font-size:16px;font-weight:900;min-height:48px;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.2}
+.days a small{font-size:12px;font-weight:400;color:var(--mut)}
+.days a:focus-visible{outline:3px solid var(--ver);outline-offset:1px}
+.days a[aria-current]{background:var(--ver);color:#fff}
+.days a[aria-current] small{color:#fff}
+.days{position:sticky;top:0;z-index:5}
+h2{font-size:clamp(26px,3.6vw,34px);line-height:1.1;margin:0 0 18px;font-weight:900;letter-spacing:-.01em}
+h3{font-size:19px;margin:0 0 8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.box{background:var(--tint);border-radius:14px;padding:18px 20px}
+.box ul{margin:0;padding-left:1.2em}
+.box li{margin:4px 0}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:700}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.tix{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.tk{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.tk header{background:var(--ind);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.tk header b{font-size:17px}
+.tk header span{white-space:nowrap;font-size:14px;color:#d5daf5}
+.tk dl{margin:0;padding:12px 16px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px}
+.tk dt{font-weight:700;white-space:nowrap}
+.tk dt.y{color:var(--ok)}
+.tk dt.n{color:var(--ver)}
+.tk dd{margin:0}
+.warn{color:var(--ver);font-weight:700}
+.day{border-top:8px solid var(--ind)}
+.dh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:20px}
+.dh .d{font-size:clamp(40px,7vw,60px);font-weight:900;line-height:1;color:var(--ver);letter-spacing:-.02em}
+.dh .w{font-size:20px;font-weight:700}
+.dh h2{margin:0;flex-basis:100%}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:start}
+.sched{list-style:none;margin:0;padding:0}
+.sched>li{display:grid;grid-template-columns:3.7em minmax(0,1fr);gap:0 12px}
+.sched>li>time{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.3;padding-top:13px;text-align:right}
+.sched>li.k>time,.sched>li.r>time{color:var(--ver)}
+.sched>li>div{position:relative;border-left:3px solid var(--line);padding:12px 0 18px 20px}
+.sched>li:last-child>div{border-left-color:transparent}
+.sched>li>div::before{content:"";position:absolute;left:-10.5px;top:17px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--ind);box-sizing:border-box}
+.sched>li.mvr>div::before{width:12px;height:12px;left:-7.5px;top:20px;border:0;background:var(--c)}
+.sched>li.k>div::before{border-color:var(--ver)}
+.sched b.t{display:block;font-size:18px;font-weight:700;line-height:1.4}
+.sched small{display:block;color:var(--mut);font-size:15px;line-height:1.5;margin-top:2px}
+.mv{background:var(--tint);border-left:6px solid var(--c);border-radius:6px 14px 14px 6px;padding:10px 14px 12px}
+.mv .mode{display:block;font-size:13px;font-weight:700;color:var(--mut);letter-spacing:.03em}
+.mv b.t{font-size:20px;font-weight:900;line-height:1.3}
+.mv .how{background:var(--bg)}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:10px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.chip.r{background:var(--ok);color:var(--bg)}
+.chip.w{background:var(--ver);color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;line-height:1.5;padding:1px 9px;border-radius:10px;white-space:nowrap;color:var(--ink);background:color-mix(in srgb,var(--c) 14%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 50%,var(--bg))}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.rt h4 .tags{display:inline-flex;margin:0 0 0 6px;vertical-align:1px}
+.use{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-8px 0 20px;font-size:15px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.tl{max-width:820px}
+.how{list-style:none;counter-reset:s;margin:10px 0 2px;padding:2px 12px;background:var(--tint);border-radius:12px;font-size:16px;line-height:1.65}
+.how li{counter-increment:s;position:relative;padding:9px 0 9px 34px;border-top:1px dashed var(--line)}
+.how li:first-child{border-top:0}
+.how li::before{content:counter(s);position:absolute;left:0;top:10px;width:24px;height:24px;border-radius:50%;background:var(--ver);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center;line-height:1}
+.how b{font-weight:900}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:28px}
+.pn a{display:flex;align-items:center;padding:12px 16px;min-height:48px;border-radius:12px;background:var(--tint);font-weight:700;text-decoration:none}
+.pn a:last-child{margin-left:auto;text-align:right}
+[hidden]{display:none!important}
+.alt{margin:10px 0 2px;border:1.5px dashed var(--mut);border-radius:12px;padding:0 14px}
+.alt summary{cursor:pointer;font-weight:700;padding:11px 0;min-height:44px;color:var(--mut)}
+.alt summary::after{content:"（點開）";font-weight:400;font-size:14px}
+.alt[open] summary::after{content:""}
+.alt[open]{padding-bottom:12px}
+.alt .opts{margin-top:0}
+.sched .phrase{margin:10px 0 2px}
+.sched .opts{margin:10px 0 2px}
+.rt{background:var(--tint);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.rt h4{margin:0 0 6px;font-size:17px}
+.rt ol{margin:0;padding-left:1.3em}
+.rt li{margin:4px 0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:6px 0 14px}
+.opt{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+.opt h4{margin:0 0 8px;font-size:16px}
+.opt p{margin:4px 0;font-size:15px}
+.opt p i{font-style:normal;font-weight:900;font-variant-numeric:tabular-nums;margin-right:6px;white-space:nowrap}
+.phrase{border:2px dashed var(--ver);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.phrase p{margin:0 0 4px;font-size:18px;font-weight:700}
+.phrase small{color:var(--mut);display:block}
+.cp{margin-top:8px;font:inherit;font-size:14px;font-weight:700;border:0;border-radius:20px;padding:8px 16px;min-height:40px;background:var(--ind);color:#fff;cursor:pointer}
+.cp:focus-visible{outline:3px solid var(--ver);outline-offset:2px}
+.note{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--ver) 10%,var(--bg));font-size:15px}
+.note p{margin:4px 0}
+.chk{list-style:none;margin:0;padding:0;columns:2 320px;column-gap:24px}
+.chk li{break-inside:avoid;padding:6px 0}
+.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:40px}
+.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--ver);flex:none}
+.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+.tail{background:var(--ind);color:#d5daf5;font-size:14px}
+.tail a{color:#fff}
+.scroll{overflow-x:auto}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.sched>li{display:block;position:relative;margin-left:8px;border-left:3px solid var(--line);padding:12px 0 18px 18px}.sched>li:last-child{border-left-color:transparent}.sched>li>time{display:block;text-align:left;padding:0;font-size:20px}.sched>li>div{position:static;border:0;padding:4px 0 0}.sched>li>div::before{top:16px}.sched>li.mvr>div::before{top:19px}.mv{padding:10px 12px 12px}.how{padding:2px 10px}.how li{padding-left:32px}.band{padding-left:14px;padding-right:14px}
+.two,.opts{grid-template-columns:minmax(0,1fr)}.line{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}.line::before{display:none}table{font-size:14px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l)"：";font-weight:700;color:var(--mut)}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<nav class="days" id="nav" aria-label="切換頁面"></nav>
+<div class="pane" id="home">
+<header class="band hero"><div class="wrap">
+<h1>福岡 6 天 5 夜</h1>
+<p>12/15（二）～ 12/20（日）・住博多驛東 montan HAKATA・點下面的站看那一天</p>
+<ol class="line" id="line"></ol>
+</div></header>
+
+<section class="band" id="base"><div class="wrap">
+<h2>住宿和地鐵</h2>
+<div class="two">
+<div class="box"><h3>montan HAKATA</h3><ul>
+<li>地址：<b>博多駅東 3-6-11</b>（給計程車司機看這幾個字）</li>
+<li>地鐵<b>東比惠站</b>（機場線）走路約 4 分</li>
+<li><b>JR 博多站筑紫口</b>（東側出入口）走路約 10 分</li>
+<li>入住 16:00 起，<span class="warn">最晚 23:30</span>；退房 11:00 前</li>
+<li>24 小時櫃台，可以寄放行李</li>
+<li>住宿稅每人每晚 200 日圓，入住時付現金</li>
+</ul></div>
+<div class="box"><h3>福岡地鐵看顏色就好</h3>
+<div class="scroll"><table><thead><tr><th>路線</th><th>這次會用到的站</th></tr></thead><tbody>
+<tr><td style="white-space:nowrap"><span class="sw" style="background:#f39800"></span>機場線</td><td>福岡空港 → 東比惠 → 博多 → 祇園 → 中洲川端 → 天神 → 赤坂</td></tr>
+<tr><td style="white-space:nowrap"><span class="sw" style="background:#00a960"></span>七隈線</td><td>博多 → 櫛田神社前 → 天神南 → 渡邊通 → 藥院</td></tr>
+</tbody></table></div>
+<p style="margin:10px 0 0;font-size:15px">機場線分兩個方向：往「<b>福岡空港</b>」（往機場、東比惠、博多）或往「<b>姪浜</b>」（往中洲川端、天神、赤坂）。上車前看月台寫的方向。</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="tickets" style="background:var(--tint)"><div class="wrap">
+<h2>票券總整理</h2>
+<p style="margin:-8px 0 10px;font-size:15px">每天時間表上的彩色標籤，就是那一段要用的票或付款方式：</p>
+<div class="legend" id="legend"></div>
+<div class="tix" id="tix"></div>
+</div></section>
+
+<section class="band" id="rain"><div class="wrap">
+<h2>下雨備案</h2>
+<table class="stack"><thead><tr><th>日期</th><th>備案</th></tr></thead><tbody id="rainb"></tbody></table>
+</div></section>
+</div>
+
+<main id="days"></main>
+
+<section class="band pane" id="check" hidden><div class="wrap">
+<h2>出發前要做的事</h2>
+<p style="margin:-8px 0 14px;color:var(--mut);font-size:15px">打勾只會記在這支手機的瀏覽器裡。</p>
+<ul class="chk" id="chk"></ul>
+</div></section>
+
+<footer class="band tail"><div class="wrap">
+<p style="margin:0 0 6px">營業時間、票價以出發前的官方資訊為準。</p>
+<p style="margin:0">參考：<a href="https://www.fukuoka-anpanman.jp/qa/">麵包超人博物館 Q&amp;A</a>・<a href="https://www.sarakurayama-cablecar.co.jp/">皿倉山纜車</a>・<a href="https://ssl.city.kitakyushu.lg.jp/files/001219129.pdf">北九州周遊パス</a>・<a href="https://map.yahoo.co.jp/v3/place/4ActFstseTY">Loop a Bread</a></p>
+</div></footer>
+
+<script>
+{
+const D=[
+{id:"d1",date:"12/15",wd:"週二",place:"抵達・博多",title:"抵達・石原牛・麵包超人・博多",
+s:[["11:15","抵達福岡機場國際線","長榮 BR 106・08:00 桃園 T2 起飛，飛 2 小時 15 分","","",["下飛機 → 入境審查 → 領行李 → 海關，約 45 分。","出海關就是 1 樓入境大廳。"]],
+["12:00","HIS 櫃檯換太宰府柳川套票","國際線 1 樓入境大廳","k","",["出海關後往右手邊走，找「HIS」的櫃檯（8:30～19:30）。","給櫃台看手機上的 KKday 憑證。","拿到兩人份實體票，當場數一下張數。換了就不能退改。"]],
+["12:10","免費接駁巴士：國際線 → 國內線","約 10～15 分","","free",["在入境大廳找「国内線ターミナル行き 連絡バス」或「Domestic Terminal」的指標。","照指標走出航廈，到外面的巴士站排隊。","免費，不用買票也不用刷卡，行李箱自己拉上車。","坐到「国内線ターミナル」下車，大家都下車的那站就是。"]],
+["12:30","地鐵：福岡空港 → 東比惠","先回飯店放行李・機場線（橘色），1 站，約 5 分","k","ic",["下巴士後跟著「地下鉄 / Subway」指標，搭電梯下樓到「福岡空港駅」。","剪票口用手機的 Suica / ICOCA 感應進站。","福岡空港是第一站，月台上的車都往市區，直接上車。","只坐 1 站：聽到「ひがしひえ」（東比恵）就下車。","剪票口感應出站，Google 地圖導航到「montan HAKATA」，走約 4 分。"],null,["來不及的話（12:35 還沒搭上地鐵）",["不回飯店，帶著行李直接坐到「中洲川端」，坐 4 站：東比惠 → 博多 → 祇園 → 中洲川端。","出剪票口跟著「博多リバレイン」指標走，不用出到馬路，石原牛在 1 樓。","到餐廳先問行李放哪（13:00 那段底下有日文）。","吃完照 14:15 底下「行李還在身上的話」處理行李。"]]],
+["12:40","飯店寄放行李","montan HAKATA 櫃台，24 小時有人","","",["給櫃台看下面這段日文，把兩個行李箱寄放在櫃台。","16:00 以後才能入住，晚上回來再辦。"],["チェックインまで荷物を預かってもらえますか？","給櫃台看：入住前可以幫我們寄放行李嗎？"]],
+["12:45","地鐵：東比惠 → 中洲川端","機場線（橘色），3 站，到餐廳約 15 分","","ic",["從飯店走約 4 分回地鐵「東比恵」站，感應進站。","月台選往「姪浜」方向（不是往福岡空港）。","坐 3 站：博多 → 祇園 → 中洲川端。聽到「なかすかわばた」就下車。","出剪票口跟著「博多リバレイン」指標走，不用出到馬路，約 3 分。石原牛在 Riverain 1 樓。"]],
+["13:00","午餐：焼肉処 石原牛","Riverain 1 樓","r","",["到門口給店員看下面這段日文。"],["13時に2名で予約しています。","給石原牛店員看：我們預約了 13:00 兩位。"],["帶著行李來的話",["改給店員看這句：「スーツケースが2つありますが、置く場所はありますか？」（有兩個行李箱，有地方放嗎？）"]]],
+["14:15","麵包超人兒童博物館","Riverain 5 樓，最後入場 16:00","","",["從石原牛搭電梯上 Riverain 5 樓。","買票進場，每人 2,000～2,200 日圓。","16:10 左右離開，去 JR 博多站。"],null,["行李還在身上的話","OPT"]],
+["16:10","地鐵：中洲川端 → 博多","機場線（橘色），2 站，約 5 分","","ic",["從 Riverain 跟著「地下鉄」指標回中洲川端站，感應進站。","月台選往「福岡空港」方向。","坐 2 站：祇園 → 博多。","下車後跟著「JR線」指標走到 JR 博多站。"]],
+["16:30","JR 博多站：取由布院車票、買音速號","兩件事都在博多站","k","",["在車站裡找有「e5489」標誌的售票機。","去程憑證：掃 QR Code → 輸入訂位代號 → 取票。回程憑證再做一次。","確認共 8 張（2 人 × 2 趟 × 乘車券＋特急券），照日期分好。","再到「みどりの窓口」（綠色窗口）買 12/18 的音速號，給站務員看下面這段日文。可以刷卡。","售票機不會用：拿憑證一起去「みどりの窓口」問站務員。"],["12月18日 8時15分 博多発のソニックで小倉まで、指定席を大人2枚ください。帰りの小倉から博多までの自由席も大人2枚お願いします。","給站務員看：12/18 8:15 博多出發的音速號到小倉，指定席大人 2 張；回程小倉到博多的自由席也要大人 2 張。"]],
+["17:00","博多丸井 OIOI、Bon Repas Timbre","可以先買一部分伴手禮","","walk",["OIOI 在博多口（車站西側）旁邊的 KITTE 博多大樓裡。","Bon Repas Timbre 用 Google 地圖導航。"]],
+["19:00","晚餐：水炊鍋或牛腸鍋","建議先訂位","w"],
+["20:30","博多聖誕市集","博多站博多口前廣場","","walk"],
+["21:30","走回飯店、辦入住","約 15 分","","walk cash",["從博多口走進車站，沿著中央通道穿過車站，走到另一邊的「筑紫口」。","出筑紫口後用 Google 地圖導航到「montan HAKATA」，約 10 分。","到櫃台拿寄放的行李、辦入住，住宿稅每人 200 日圓付現金。"]]]},
+{id:"d2",date:"12/16",wd:"週三",place:"由布院",trip:1,title:"由布院一日遊",
+s:[["7:15","從飯店走到 JR 博多站","約 10 分","","walk",["Google 地圖導航到「JR博多駅 筑紫口」。","出門前檢查：去程 4 張、回程 4 張票都在身上。"]],
+["7:25","博多站買早餐","車站裡的便利商店、麵包店"],
+["7:43","特急由布號 1 號：博多 → 由布院","約 2 小時 20 分","k","jr",["看大廳的電子看板，找「ゆふ 1号」那一行，記下月台號碼（のりば）。","去程的乘車券和特急券疊在一起放進 JR 閘門，出來兩張都要拿走。","走到那個月台，照票上的「号車」（車廂）和「番」（座位）坐。","由布院不是終點站，快 10:00 時注意廣播「ゆふいん」，到了就下車。"]],
+["10:02","抵達由布院","小車站，票給站務員或放進閘門出站"],
+["10:15","走往金鱗湖","約 25～30 分，路上先看不買","","walk",["出站後沿著正前方的大馬路直走。","跟著「湯の坪街道」「金鱗湖」的指標走，一路都是商店。","走到底就是金鱗湖。"]],
+["11:00","金鱗湖、天祖神社、湖邊咖啡廳",""],
+["11:45","午餐：豐後牛",""],
+["13:00","湯之坪橫丁（Floral Village）、小美術館",""],
+["14:30","沿湯之坪街道逛回車站","約 25～30 分","","walk",["沿原路往回走，跟著「由布院駅」指標。"]],
+["16:30","車站旁足湯","自備小毛巾"],
+["16:55","回到由布院站","拿出回程票","k"],
+["17:17","特急由布院之森 6 號：由布院 → 博多","約 2 小時 10 分，全車指定席","k","jr",["回程的乘車券和特急券一起給站務員看，或放進閘門。","照票上的車廂、座位坐。","博多是終點站，坐到底就好。","錯過的話：這班沒有自由席，去站務窗口問，改搭由布號 6 號（19:27 → 21:34）自由席。"]],
+["19:27","抵達博多",""],
+["19:35","晚餐：すし酒場 さしす KITTE博多店","河馬壽司，晚上約排 30 分","","walk",["下車後跟著「博多口」指標出站，票會被收走。","出博多口後，旁邊就是 KITTE 博多大樓，搭電梯到 B1。","找「すし酒場 さしす」，每天 11:00～23:00。"]],
+["21:15","走回飯店","約 15 分","","walk",["走回博多站，沿中央通道穿過車站到「筑紫口」。","出筑紫口後導航回飯店，約 10 分。"]]]},
+{id:"d3",date:"12/17",wd:"週四",place:"太宰府・柳川",trip:1,title:"太宰府・柳川",
+s:[["8:00","地鐵：東比惠 → 赤坂","機場線（橘色），約 12 分","","ic",["從飯店走約 4 分到地鐵「東比恵」站。","剪票口用手機 IC 卡感應進站。","月台選往「姪浜」方向（不是往福岡空港）。","坐 5 站：博多 → 祇園 → 中洲川端 → 天神 → 赤坂。","出站後導航到「さばたろう」，約 5 分。"]],
+["8:30","早餐：さばたろう sabataro","中央區赤坂 1-5-11","r"],
+["9:15","走到西鐵福岡（天神）站","約 15 分","","walk ic",["Google 地圖導航到「西鉄福岡（天神）駅」。","不想走：赤坂站搭往「福岡空港」1 站到天神，再跟著「西鉄電車」指標走約 5 分。","西鐵車站在大樓樓上，跟著指標搭手扶梯上去到剪票口。"]],
+["9:40","西鐵：天神 → 太宰府","約 30～40 分，二日市換車","k","pk",["不要走自動閘門，走旁邊有站務員的窗口，給站務員看套票。","看電子看板，搭往「大牟田」方向、有停「二日市」的特急或急行。","約 15～20 分在「西鉄二日市」下車。","照月台指標換「太宰府線」，坐 2 站到終點太宰府（西鉄五条 → 太宰府）。","出站一樣走有站務員的窗口，給站務員看套票。"]],
+["10:20","抵達太宰府",""],
+["10:25","Loop a Bread","週四 9:00～17:00","","walk",["出站就是參道，往前走約 2 分（宰府 2-7-5）。"]],
+["10:45","太宰府天滿宮＋參道小吃當午餐","用套票換梅枝餅 1 個","","pk",["從參道再走約 5 分到天滿宮。","梅枝餅：給參道上的店家看套票裡的兌換券。"]],
+["12:20","西鐵：太宰府 → 柳川","約 1 小時，二日市換車","k","pk",["回太宰府站，給站務員看套票進站。","坐 2 站到「西鉄二日市」下車。","照月台指標換往「大牟田」方向的車，特急最快。","在「西鉄柳川」下車，給站務員看套票出站。"]],
+["13:20","抵達西鐵柳川",""],
+["13:25","遊船報到","最晚 14:00","k","pk",["報到地點：西鐵柳川站 2 樓剪票口旁的遊船服務台，或 1 樓 Karatachi 名店街裡的集合處。","給工作人員看套票。"]],
+["13:30","柳川暖桌船","約 70 分，單程","","pk",["終點在沖端或御花附近。"]],
+["15:00","免費接駁巴士 → 西鐵柳川站","套票附的，末班 16:00","","pk",["下船後給工作人員看下面這段日文，問巴士在哪。","搭免費接駁巴士回西鐵柳川站。班次 12:00、13:00、14:00、15:00、16:00（末班）。"],["駅行きのバスはどこですか？","給工作人員看：往車站的巴士在哪裡？"]],
+["15:30","西鐵特急：柳川 → 天神","約 50 分","","pk",["給站務員看套票進站。","搭往「西鉄福岡（天神）」的特急，坐到終點。"]],
+["16:20","天神自由時間",""],
+["18:40","地鐵：天神 → 博多","機場線（橘色），約 6 分","","ic",["天神站月台選往「福岡空港」方向。","坐 3 站：中洲川端 → 祇園 → 博多。","下車後導航到「にく屋 肉いち 博多店」（博多驛南 1-2-18），約 5～10 分。"]],
+["19:00","晚餐：にく屋 肉いち 博多店","博多驛南 1-2-18，用 TableCheck 訂","w"],
+["20:30","走回飯店","約 10～15 分","","walk",["Google 地圖導航回「montan HAKATA」。"]]]},
+{id:"d4",date:"12/18",wd:"週五",place:"門司港・皿倉山",trip:1,title:"門司港・唐戶市場・皿倉山夜景",
+s:[["7:50","走到 JR 博多站","筑紫口，約 10 分，順便買早餐","","walk"],
+["8:15","音速號：博多 → 小倉","指定席，約 45～50 分","k","so",["看電子看板找「ソニック」小倉・大分方面那一行，記下月台號碼。","音速號的乘車券和特急券疊在一起放進閘門，兩張都拿走。","照票上的車廂、座位坐。","小倉不是終點站，聽到「こくら」就下車。"]],
+["9:05","小倉站換車","音速號票出站，周遊券進站","","so ps",["跟著「出口」指標，用音速號車票出剪票口（票會被收走）。","找「北九州周遊パス」專用感應機。","用買周遊券那支手機的 Apple Pay 感應進站：按兩下側邊按鈕，手動選那張卡。","找不到感應機：給站務員看 Pass Case App 畫面。"]],
+["9:10","JR：小倉 → 門司港","約 13 分","","ps",["搭往「門司港」方向的普通車。","門司港是終點站，坐到底。","下車用 Apple Pay 感應出站。"]],
+["9:40","渡輪：門司港 → 唐戶","約 5 分，周遊券不能用","k","cash",["門司港站出站後往海邊走約 3～5 分，到「関門連絡船」碼頭。","售票機用現金買票，每人大約 400 日圓。","下船就是唐戶市場。"]],
+["10:00","唐戶市場「活きいき馬關街」","壽司、炸河豚，帶現金","","cash"],
+["11:30","赤間神宮","可以不去，從市場走約 5～10 分","","walk"],
+["12:15","渡輪：唐戶 → 門司港","在同一個碼頭搭","","cash"],
+["12:30","關門海峽博物館","入口用 Apple Pay 感應","","ps",["4 個設施都在門司港碼頭附近，彼此走路 5 分以內。"]],
+["13:30","舊大阪商船","入口感應","","ps"],
+["14:00","舊門司三井俱樂部","入口感應","","ps"],
+["14:40","門司港懷舊展望室","入口感應","","ps"],
+["15:15","門司港散步、燒咖哩",""],
+["15:55","JR：門司港 → 八幡","普通車，約 40 分","k","ps",["回門司港站，Apple Pay 感應進站。","搭往「小倉・博多」方向的普通車，不要搭特急。","中途經過小倉不用下車。如果這班車只開到小倉，就在小倉換往「折尾・博多」方向的普通車。","在「八幡」下車，感應出站。"]],
+["16:45","免費接駁巴士 → 纜車山麓站","只坐得下 28 人，提早排隊","k","free",["八幡站出站後往圓環左邊走，西鐵巴士站旁有「皿倉山ケーブルカー」的牌子。","搭橘色免費小巴，約 10 分到山麓站。","錯過 16:45 這班：在八幡站搭計程車到「皿倉山ケーブルカー山麓駅」，約 5～10 分。"]],
+["17:00","纜車＋斜坡車上山","約 10 分","","ps",["山麓站用 Apple Pay 感應。","先搭纜車，到山上車站再換斜坡車到山頂。"]],
+["17:15","皿倉山：日落 → 夜景","新日本三大夜景"],
+["18:40","纜車下山、接駁巴士回八幡站","","","ps free"],
+["19:15","JR：八幡 → 小倉","約 15 分","","ps",["八幡站感應進站，搭往「小倉・門司港」方向的普通車。","小倉下車，用 Apple Pay 感應出站。"]],
+["19:40","音速號：小倉 → 博多","自由席，約 45～50 分","k","so",["用回程的音速號車票進站，找往「博多」的音速號月台。","找寫著「自由席」的車廂，有位子就坐。","博多是終點站，坐到底。"]],
+["20:30","地鐵：博多 → 天神","機場線（橘色），約 6 分","","ic",["跟著「地下鉄」指標走到地鐵博多站。","月台選往「姪浜」方向。","坐 3 站：祇園 → 中洲川端 → 天神。","出站導航到「麺屋我ガ 天神店」（今泉 2-5-6），約 10 分。"]],
+["20:50","晚餐：麺屋我ガ（GaGa）天神店","11:00～24:00，不定休"],
+["21:45","地鐵：天神 → 東比惠","機場線（橘色），約 10 分","","ic",["走回天神站，月台選往「福岡空港」方向。","坐 4 站：中洲川端 → 祇園 → 博多 → 東比惠。","出站走約 4 分回飯店。"]]],
+n:["皿倉山山頂晚上大約 0～5 度、風很大，帽子、手套、圍巾都要帶。","天氣不好纜車可能停駛，當天先看皿倉山官網的山頂天氣。不能去就在門司港展望室看夕陽和夜景，再從小倉搭音速號回博多。","今天整天靠手機感應，帶行動電源。"]},
+{id:"d5",date:"12/19",wd:"週六",place:"天神・藥院",title:"天神・藥院散步",
+s:[["10:15","地鐵：東比惠 → 天神","機場線（橘色），約 10 分","","ic",["走約 4 分到地鐵「東比恵」站，IC 卡感應進站。","月台選往「姪浜」方向。","坐 4 站：博多 → 祇園 → 中洲川端 → 天神。","下車後跟著「PARCO」指標走，地下就能走到。"]],
+["10:45","博多天ぷら たかお PARCO 店排隊","11:00 開門，PARCO 本館增床部 B1","k"],
+["12:00","天神逛街","百貨公司、地下街"],
+["14:30","天神 → 藥院","走路約 15～20 分，或搭七隈線","","walk ic",["走路：Google 地圖導航到「BBB POTTERS」。","不想走：到「天神南」站，搭綠色的七隈線往「橋本」方向，坐 2 站（渡辺通 → 薬院）。"]],
+["14:45","藥院散步","BBB POTTERS、BBB&、holiday、Amis、COFFEE & CAKE STAND LULU"],
+["16:40","かわ屋 白金店排隊","17:00 開門，從藥院站走約 5 分","k","walk"],
+["18:35","七隈線：藥院 → 博多","綠色，約 8 分，不用轉車","","ic",["走回藥院站，IC 卡感應進站。","搭往「博多」方向，博多是終點站，坐到底。"]],
+["18:50","博多站買伴手禮、聖誕市集","店大多 21:00 左右關，聖誕市集在博多口"],
+["21:00","走回飯店整理行李","約 15 分","","walk",["沿中央通道穿過車站到「筑紫口」，再導航回飯店約 10 分。"]]],
+n:["連續三天早起，今天可以睡晚一點。","藥院的小店營業時間還沒一間一間確認，出發前再查。"]},
+{id:"d6",date:"12/20",wd:"週日",place:"回台灣",title:"回台灣",
+s:[["9:00","退房","",""],
+["9:15","計程車：飯店 → 福岡機場國際線","約 15～20 分，大約 2,000～2,500 日圓","k","taxi",["請飯店櫃台幫忙叫車。","上車給司機看下面這段日文。","大多可以刷卡，上車前問「カード OK？」。"],["福岡空港 国際線ターミナルまでお願いします。","給司機看：麻煩到福岡機場國際線航廈。"]],
+["9:35","辦登機、退稅、逛免稅店","比起飛早 2 小時 40 分到機場"],
+["12:15","長榮 BR 105 起飛","福岡機場國際線 → 桃園 T2，飛 2 小時 35 分","k"],
+["13:50","抵達桃園機場第二航廈",""]]}];
+
+const T=[["JR 由布院來回","12/16","KKday・e5489","去程由布號 1 號 7:43、回程由布院之森 6 號 17:17","","12/15 在 JR 博多站 e5489 售票機取票。每人每趟有乘車券＋特急券兩張，疊在一起放進閘門。"],
+["太宰府＋柳川套票","12/17","KKday・2 位大人","西鐵電車（天神 → 太宰府 → 柳川 → 天神）、柳川遊船、免費接駁巴士、梅枝餅 1 個、優惠券、有明漬兌換券","自動閘門；中途只能在太宰府站、西鐵柳川站下車","12/15 在國際線 1 樓 HIS 櫃檯（8:30～19:30）換實體票，換了不能退改。搭車走有站務員的窗口。"],
+["北九州周遊券 1 日券","12/18","Pass Case","JR 門司港～黑崎的普通、快速列車、門司港 4 個設施、皿倉山纜車","音速號、新幹線、博多 ⇄ 小倉、渡輪、巴士","用買票那支手機的 Apple Pay 感應專用機器，按兩下側邊按鈕手動選那張卡。"],
+["音速號","12/18","還沒買","博多 ⇄ 小倉","","12/15 在 JR 博多站買：去程 8:15 指定席，回程自由席。"],
+["IC 卡（Suica 或 ICOCA）","每天","Apple 錢包","地鐵、巴士、便利商店","","在台灣就加進 Apple 錢包並儲值。"],
+["日圓現金","每天","","渡輪、唐戶市場、住宿稅、小店","",""]];
+
+const C=["Apple 錢包加 Suica 或 ICOCA 並儲值","KKday 憑證存在手機並截圖（JR 去程、JR 回程、太宰府套票）","Pass Case 確認周遊券日期是 12/18","準備日圓現金（渡輪、唐戶市場、住宿稅）","帶行動電源","帶保暖衣物（皿倉山晚上 0～5 度）"];
+
+const R=[["12/16 由布院","多待在湯之坪街道的店裡、美術館"],["12/17 柳川","暖桌船有頂棚，小雨照開；大雨可能停駛，就在太宰府多待一點，提早回天神"],["12/18 皿倉山","雨天或起霧，改在門司港展望室看夜景"],["12/19 藥院","少逛藥院，多待在天神的地下街和百貨公司"]];
+
+const chip={r:'<span class="chip r">已訂位</span>',w:'<span class="chip w">還沒訂</span>'};
+const TG={ic:["IC 卡","#1f8a5b"],jr:["JR 由布院票","#1f5fbf"],pk:["太宰府柳川套票","#b0306a"],ps:["周遊券・Apple Pay","#d07000"],so:["音速號車票","#6a45c2"],cash:["現金","#7a7a7a"],free:["免費","#1b9aa0"],taxi:["計程車・刷卡或現金","#b08a00"],walk:["走路","#9aa0bc"]};
+const tg=k=>k?`<span class="tags">${k.split(" ").map(x=>`<span class="tag" style="--c:${TG[x][1]}">${TG[x][0]}</span>`).join("")}</span>`:"";
+const used=d=>{const o=Object.keys(TG).filter(k=>k!=="walk");const s=new Set();d.s.forEach(x=>(x[4]||"").split(" ").forEach(k=>k&&s.add(k)));return o.filter(k=>s.has(k)).join(" ")};
+document.getElementById("legend").innerHTML=Object.keys(TG).map(k=>`<span class="tag" style="--c:${TG[k][1]}">${TG[k][0]}</span>`).join("");
+document.getElementById("line").innerHTML=D.map(d=>`<li class="${d.trip?"trip":""}"><a href="#${d.id}"><i class="dot"></i><b>${d.date}</b><span>${d.place}</span></a></li>`).join("");
+document.getElementById("nav").innerHTML=[["home","總覽","票券・住宿"],...D.map(d=>[d.id,d.date+" "+d.wd.slice(1),d.place.split("・")[0]]),["check","清單","出發前"]].map(x=>`<a href="#${x[0]}">${x[1]}<small>${x[2]}</small></a>`).join("");
+document.getElementById("tix").innerHTML=T.map(t=>`<article class="tk"><header><b>${t[0]}</b><span>${t[1]}${t[2]?"・"+t[2]:""}</span></header><dl><dt class="y">可以用</dt><dd>${t[3]}</dd>${t[4]?`<dt class="n">不能用</dt><dd>${t[4]}</dd>`:""}${t[5]?`<dt>怎麼用</dt><dd>${t[5]}</dd>`:""}</dl></article>`).join("");
+const op=(h,rows)=>`<div class="opt"><h4>${h}</h4>${rows.map(r=>`<p><i>${r[0]}</i>${r[1]}${tg(r[2])}</p>`).join("")}</div>`;
+const optHTML=`<div class="opts">${op("A・5 樓特大置物櫃有空（先上去看）",[["14:15","搭電梯到 Riverain 5 樓，售票處旁的嬰兒車停放區，把行李放進特大置物櫃（500 日圓，只有 5 個）"],["14:20","買票進麵包超人博物館，每人 2,000～2,200 日圓，最後入場 16:00"],["15:30","拿行李，跟著「地下鉄」指標回中洲川端站"],["15:40","IC 卡感應進站，月台選往「福岡空港」，坐 3 站（祇園 → 博多 → 東比惠）","ic"],["15:55","東比惠出站，導航走約 4 分到飯店"],["16:00","辦入住，住宿稅每人 200 日圓付現金","cash"],["16:15","從飯店走約 10 分到 JR 博多站筑紫口","walk"]])}${op("B・特大置物櫃滿了",[["14:20","拉行李回中洲川端站，月台選往「福岡空港」，坐 3 站（祇園 → 博多 → 東比惠）","ic"],["14:35","東比惠出站走約 4 分到飯店，櫃台寄放行李（16:00 前還不能入住）"],["14:45","走回東比惠站，月台選往「姪浜」，坐 3 站（博多 → 祇園 → 中洲川端）","ic"],["15:00","從「川端口」出站，往 6 號出口方向，搭 A 或 B 電梯到 Riverain 5 樓麵包超人"],["16:15","回中洲川端站，月台選往「福岡空港」，坐 2 站到博多","ic"],["晚上","回飯店拿行李、辦入住（23:30 前），住宿稅付現金","cash"]])}</div>`;
+const hl=s=>s.replace(/「(.+?)」/g,"<b>「$1」</b>").replace(/(坐 \d 站|坐到底)/g,"<b>$1</b>");
+const step=x=>x[5]==="OPT"?optHTML:x[5]?`<ol class="how">${x[5].map(y=>`<li>${hl(y)}</li>`).join("")}</ol>`:"";
+const phr=x=>x[6]?`<div class="phrase"><p lang="ja">${x[6][0]}</p><small>${x[6][1]}</small><button class="cp" type="button" data-t="${x[6][0]}">複製日文</button></div>`:"";
+const MV=/^(地鐵|JR|西鐵|西鐵特急|音速號|渡輪|計程車|七隈線|免費接駁巴士|特急.*)$/, MW=/^(走到|走回|走往|從飯店走|免費接駁|天神 → 藥院|纜車)/;
+const row=x=>{const t=x[1],ci=t.indexOf("："),pre=ci>0?t.slice(0,ci):"";const mv=x[5]!=="OPT"&&(MV.test(pre)||MW.test(t));
+const tags=(x[4]||"").split(" ").filter(Boolean),main=tags.find(k=>k!=="walk")||tags[0]||"walk";
+const lab=mv?(MV.test(pre)?pre:main==="walk"?"走路":""):"",head=mv&&MV.test(pre)?t.slice(ci+1):t;
+const body=`${lab?`<span class="mode">${lab}</span>`:""}<b class="t">${head}${chip[x[3]]||""}</b>${x[2]?`<small>${x[2]}</small>`:""}${tg(x[4])}${step(x)}`;
+const alt=x[7]?`<details class="alt"><summary>${x[7][0]}</summary>${x[7][1]==="OPT"?optHTML:`<ol class="how">${x[7][1].map(y=>`<li>${hl(y)}</li>`).join("")}</ol>`}</details>`:"";
+return `<li class="${x[3]||""}${mv?" mvr":""}" style="--c:${TG[main][1]}"><time>${x[0]}</time><div>${mv?`<div class="mv">${body}</div>`:body}${phr(x)}${alt}</div></li>`};
+document.getElementById("days").innerHTML=D.map((d,i)=>`<section class="band day pane" id="${d.id}" hidden><div class="wrap">
+<div class="dh"><span class="d">${d.date}</span><span class="w">${d.wd}・Day ${i+1}</span><h2>${d.title}</h2></div>
+<div class="use">今天要用：${tg(used(d))}</div>
+<div class="tl"><ol class="sched">${d.s.map(row).join("")}</ol>
+${d.n?`<div class="note">${d.n.map(x=>`<p>${x}</p>`).join("")}</div>`:""}
+<nav class="pn" aria-label="前後一天">${i?`<a href="#${D[i-1].id}">← ${D[i-1].date} ${D[i-1].place}</a>`:""}${i<D.length-1?`<a href="#${D[i+1].id}">${D[i+1].date} ${D[i+1].place} →</a>`:""}</nav></div>
+</div></section>`).join("");
+document.getElementById("rainb").innerHTML=R.map(x=>`<tr><td data-l="日期" style="white-space:nowrap;font-weight:700">${x[0]}</td><td data-l="備案">${x[1]}</td></tr>`).join("");
+let saved={};
+try{saved=JSON.parse(localStorage.getItem("fk-check2")||"{}")}catch(e){saved={}}
+const chk=document.getElementById("chk");
+chk.innerHTML=C.map((c,i)=>`<li><label><input type="checkbox" id="c${i}"${saved["c"+i]?" checked":""}><span>${c}</span></label></li>`).join("");
+chk.addEventListener("change",e=>{saved[e.target.id]=e.target.checked;try{localStorage.setItem("fk-check2",JSON.stringify(saved))}catch(err){}});
+document.addEventListener("click",e=>{const b=e.target.closest(".cp");if(!b)return;const t=b.dataset.t;const done=()=>{b.textContent="已複製";setTimeout(()=>{b.textContent="複製日文"},1500)};try{navigator.clipboard.writeText(t).then(done,()=>{b.textContent="請長按文字複製"})}catch(err){b.textContent="請長按文字複製"}});
+const panes=[...document.querySelectorAll(".pane")],navA=[...document.querySelectorAll("#nav a")];
+const go=scroll=>{const id=decodeURIComponent(location.hash.slice(1));let el=id?document.getElementById(id):null,p=el&&el.closest(".pane");
+if(!p){const n=new Date(),on=n.getFullYear()===2026&&n.getMonth()===11&&n.getDate()>=15&&n.getDate()<=20;p=document.getElementById(on?"d"+(n.getDate()-14):"home");el=p}
+panes.forEach(x=>x.hidden=x!==p);
+navA.forEach(a=>a.getAttribute("href")==="#"+p.id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+const cur=navA.find(a=>a.hasAttribute("aria-current"));if(cur){const nv=cur.parentElement;nv.scrollLeft=cur.offsetLeft-(nv.clientWidth-cur.offsetWidth)/2}
+if(scroll){if(el===p)window.scrollTo(0,0);else el.scrollIntoView()}};
+addEventListener("hashchange",()=>go(true));go(false);
+}
+</script>
+</body>
+</html>
