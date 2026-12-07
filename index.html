@@ -92,6 +92,8 @@ th{font-size:14px;color:var(--mut);font-weight:700}
 .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
 .rt h4 .tags{display:inline-flex;margin:0 0 0 6px;vertical-align:1px}
 .use{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-8px 0 20px;font-size:15px;font-weight:700}
+.rainbox{margin:-6px 0 22px;padding:10px 14px;border-radius:12px;border-left:6px solid #1f5fbf;background:color-mix(in srgb,#1f5fbf 10%,var(--bg));font-size:15.5px;line-height:1.6}
+.rainbox b{display:block;font-size:14px;font-weight:900;color:light-dark(#1f5fbf,#8fb4ff)}
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
 .tl{max-width:820px}
 .how{list-style:none;counter-reset:s;margin:10px 0 2px;padding:2px 12px;background:var(--tint);border-radius:12px;font-size:16px;line-height:1.65}
@@ -326,6 +328,7 @@ return `<li class="${x[3]||""}${mv?" mvr":""}" style="--c:${TG[main][1]}"><time>
 document.getElementById("days").innerHTML=D.map((d,i)=>`<section class="band day pane" id="${d.id}" hidden><div class="wrap">
 <div class="dh"><span class="d">${d.date}</span><span class="w">${d.wd}・Day ${i+1}</span><h2>${d.title}</h2></div>
 <div class="use">今天要用：${tg(used(d))}</div>
+${(r=>r?`<div class="rainbox"><b>下雨的話</b>${r[1]}</div>`:"")(R.find(r=>r[0].startsWith(d.date)))}
 <div class="tl"><ol class="sched">${d.s.map(row).join("")}</ol>
 ${d.n?`<div class="note">${d.n.map(x=>`<p>${x}</p>`).join("")}</div>`:""}
 <nav class="pn" aria-label="前後一天">${i?`<a href="#${D[i-1].id}">← ${D[i-1].date} ${D[i-1].place}</a>`:""}${i<D.length-1?`<a href="#${D[i+1].id}">${D[i+1].date} ${D[i+1].place} →</a>`:""}</nav></div>
